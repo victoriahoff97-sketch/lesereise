@@ -102,7 +102,7 @@ button{font:inherit}
     <p class="big" id="readGoal"></p>
     <div class="row">
       <label for="pageIn" class="meta">Bin auf Seite</label>
-      <input id="pageIn" type="number" inputmode="numeric" min="0">
+      <input id="pageIn" type="number" inputmode="numeric" min="0"><label for="totalIn" class="meta">von</label><input id="totalIn" type="number" inputmode="numeric" min="1">
       <button class="btn" id="pageSave" type="button">Speichern</button>
     </div>
   </section>
@@ -120,7 +120,7 @@ button{font:inherit}
 
   <div id="months"></div>
 
-  <p class="note">Abhaken: auf den Kreis tippen. Sterne vergeben: auf die Sterne unter einem fertigen Buch tippen. Die Sterne unter 1 bis 5 sind ganze Sterne, halbe gibst du mir im Chat.</p>
+  <p class="note">Abhaken: auf den Kreis tippen. Anderes Buch vorziehen: auf den Titel tippen. Sterne vergeben: auf die Sterne unter einem fertigen Buch tippen. Die Sterne unter 1 bis 5 sind ganze Sterne, halbe gibst du mir im Chat.</p>
   <div class="row backup">
     <button class="btn ghost" id="copyState" type="button">Stand für Claude kopieren</button>
     <button class="btn ghost" id="pasteState" type="button">Stand einfügen</button>
@@ -139,17 +139,17 @@ const PLAN=[
   R("odw","One Dark Window","DE","auf Deutsch, das Englisch war zu zäh"),
   A("acotar1","Das Reich der sieben Höfe 1","Wiederhören, fertig etwa Anfang Dezember")]},
  {key:"2026-12",start:"2026-12-04",m:"Dezember 2026",items:[
-  R("ttc","Two Twisted Crowns","DE","direkt nach One Dark Window, solange die Welt frisch ist"),
-  R("serpent","The Serpent and the Wings of Night","DE","Onleihe, vorgemerkt, frei ca. 12. Dezember"),
+  R("serpent","The Serpent and the Wings of Night","DE","Onleihe, gemischte Gefühle, wird trotzdem fertig gelesen"),
+  R("fullmoon","The Full Moon Coffee Shop","EN","aus dem Regal, warm und leise, zum Durchatmen"),
   A("silo2","Silo 2: Level","Spotify, gleich nach ACOTAR")]},
  {key:"2027-01",m:"Januar 2027",items:[
-  R("ashes","The Ashes and the Star-Cursed King","DE","Onleihe, vorgemerkt, direkt nach Serpent"),
-  R("fullmoon","The Full Moon Coffee Shop","EN","aus dem Regal, warm und leise, zum Durchatmen"),
+  R("ttc","Two Twisted Crowns","DE","sobald du es günstig hast, z. B. Weihnachtswunsch oder gebraucht"),
+  R("ashes","The Ashes and the Star-Cursed King","DE","nur wenn dich das Ende von Serpent abholt, Onleihe"),
   R("1984","1984","EN","Klassiker, aus deinem Regal"),
-  R("strangebuildings","Strange Buildings","EN","neu im Regal, wieder Uketsu zum Mitraten"),
   A("silo2","Silo 2: Level","läuft weiter")]},
  {key:"2027-02",m:"Februar 2027",items:[
   R("thronfolgerin","Die Thronfolgerin","DE","vorher den Orangenbaum auffrischen"),
+  R("strangebuildings","Strange Buildings","EN","aus dem Regal, wieder Uketsu zum Mitraten"),
   R("schachnovelle","Schachnovelle","DE","Klassiker, kurz, nebenher"),
   A("silo3","Silo 3: Exit","Spotify")]},
  {key:"2027-03",m:"März 2027",items:[
@@ -241,7 +241,7 @@ function horizon(p){const now=monthIdx(monthKeyNow()),s=monthIdx(p.key),e=s+(p.s
   if(d===1)return "nächster Monat";if(d<12)return "in "+d+" Monaten";
   const y=Math.round(d/6)/2;return "in "+(y===1?"einem Jahr":"etwa "+fmt(y)+" Jahren")}
 // geschätzte Seitenzahlen, nur für die Verteilung der Tage im Monat (sonst 350)
-const PAGES={ttc:480,serpent:560,ashes:640,fullmoon:240,"1984":330,strangebuildings:240,thronfolgerin:870,schachnovelle:110,drachenreiterin:450,godswillsing:400,notmyname:300,ember1:450,ember2:460,ember3:460,ember4:520,tyll:470,arcanearts:400,poppywar:550,kokoro:280,zeuginnen:540,belladonna:400,hellbent:500,stoneblind:400,verwandlung:90,alexstern3:450,lolita:520,katabasis:560,hooked:380,einsamkeit:370,naoko:480,poppy2:640,verbrechen:740,mexicangothic:300,strangehouses:240,poppy3:620,spinningsilver:460,jadecity:600,powerless:520,pachinko:560,sunbecame:420,familiar:390,redrising:400,willofmany:630,starsofchaos:450,bigbird:400,alchemised:1000,frei2028:350};
+const PAGES={ttc:480,serpent:440,ashes:640,fullmoon:240,"1984":330,strangebuildings:240,thronfolgerin:870,schachnovelle:110,drachenreiterin:450,godswillsing:400,notmyname:300,ember1:450,ember2:460,ember3:460,ember4:520,tyll:470,arcanearts:400,poppywar:550,kokoro:280,zeuginnen:540,belladonna:400,hellbent:500,stoneblind:400,verwandlung:90,alexstern3:450,lolita:520,katabasis:560,hooked:380,einsamkeit:370,naoko:480,poppy2:640,verbrechen:740,mexicangothic:300,strangehouses:240,poppy3:620,spinningsilver:460,jadecity:600,powerless:520,pachinko:560,sunbecame:420,familiar:390,redrising:400,willofmany:630,starsofchaos:450,bigbird:400,alchemised:1000,frei2028:350};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const toDate=s=>new Date(s+"T12:00:00");
 const addDays=(s,n)=>{const d=toDate(s);d.setDate(d.getDate()+n);return ymd(d)};
@@ -255,6 +255,8 @@ PLAN.forEach((p,pi)=>{const s=monthIdx(p.key),e=s+(p.span||1)-1;
 PLAN.forEach(p=>p.items.filter(i=>i.kind==="audio").forEach(i=>{const k=i.id+"@"+p.key,[a,b]=SCHED[k];SCHED[k]=[PLAN[a].from,PLAN[b].to]}));
 function dayLabel(r){const [a,b]=r.map(toDate);const da=a.getDate()+".",db=b.getDate()+". "+MON[b.getMonth()]+(b.getFullYear()!==a.getFullYear()?" "+b.getFullYear():"");
   return (a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?da:da+" "+MON[a.getMonth()]+" ")+"–"+(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?"":" ")+db}
+function schedOf(id){for(const p of PLAN)if(p.items.some(i=>i.id===id&&i.kind==="read"))return SCHED[id+"@"+p.key];return null}
+function startRead(id,page){const sc=schedOf(id);let tg=sc?sc[1]:null;const today=ymd(new Date());if(!tg||tg<=today)tg=addDays(today,Math.max(7,Math.ceil((PAGES[id]||350)/35)));state.read={id,page:page||0,total:PAGES[id]||350,target:tg}}
 function nextRead(){for(const p of PLAN)for(const i of p.items)if(i.kind==="read"&&!i.id.startsWith("frei")&&!state.done[i.id])return [i,p];return null}
 function daysUntil(iso){const t=new Date(iso+"T23:59:59");const now=new Date();return Math.max(1,Math.ceil((t-now)/86400000))}
 
@@ -265,6 +267,7 @@ function render(){
   $("ringNum").textContent=doneCount;
   $("heroLine").textContent=doneCount+" von "+READ_IDS.length+" geplanten Büchern geschafft."+(doneCount?" Weiter so!":"");
 
+  if(state.read.id==="ttc"&&!state.read.page&&!state.done.serpent)startRead("serpent",195);
   if(state.done[state.read.id]){const nx=nextRead();if(nx){const [i,p]=nx;state.read={id:i.id,page:0,total:PAGES[i.id]||350,target:SCHED[i.id+"@"+p.key][1]};save()}}
   const r=state.read, rb=TITLES[r.id];
   $("nowRead").textContent=rb?rb.t:r.id;
@@ -275,7 +278,7 @@ function render(){
   if(left===0){$("readGoal").innerHTML="<b>Geschafft!</b> Hak es unten ab und sag mir, wie viele Sterne es bekommt."}
   else if(r.target){const d=daysUntil(r.target);const per=Math.ceil(left/d);
     $("readGoal").innerHTML="Noch <b>"+left+" Seiten</b>. Bis zum Ziel sind das etwa <b>"+per+" Seiten pro Abend</b>."}
-  if(document.activeElement!==$("pageIn"))$("pageIn").value=r.page||"";
+  if(document.activeElement!==$("pageIn"))$("pageIn").value=r.page||"";if(document.activeElement!==$("totalIn"))$("totalIn").value=r.total||"";
 
   const a=state.audio, ab=TITLES[a.id];
   $("nowAudio").textContent=ab?ab.t:a.id;
@@ -302,10 +305,13 @@ function save(){
 document.addEventListener("click",ev=>{
   const t=ev.target.closest(".tick");
   if(t){const id=t.dataset.id;if(state.done[id])delete state.done[id];else state.done[id]={at:new Date().toISOString().slice(0,10)};render();save();return}
+  const b=ev.target.closest(".item .body");
+  if(b&&!ev.target.closest(".star")){const id=b.parentNode.querySelector(".tick").dataset.id,it=TITLES[id];
+    if(it&&it.kind==="read"&&!state.done[id]&&id!==state.read.id&&!id.startsWith("frei")&&confirm("„"+it.t+"“ jetzt als aktuelles Buch lesen?")){startRead(id,0);render();save();window.scrollTo({top:0,behavior:"smooth"})}return}
   const s=ev.target.closest(".star");
   if(s){const id=s.dataset.id;state.done[id]={...state.done[id],stars:Number(s.dataset.star)};render();save()}
 });
-$("pageSave").addEventListener("click",()=>{const v=parseInt($("pageIn").value,10);if(isNaN(v)||v<0){$("status").textContent="Gib eine Seitenzahl ein.";return}state.read={...state.read,page:Math.min(v,state.read.total)};render();save()});
+$("pageSave").addEventListener("click",()=>{const v=parseInt($("pageIn").value,10);const tt=parseInt($("totalIn").value,10);if(tt>0)state.read={...state.read,total:tt};if(isNaN(v)||v<0){$("status").textContent="Gib eine Seitenzahl ein.";return}state.read={...state.read,page:Math.min(v,state.read.total)};render();save()});
 $("audioIn").addEventListener("input",()=>{$("audioPct").textContent=$("audioIn").value+" %";$("audioBar").style.width=$("audioIn").value+"%"});
 $("audioIn").addEventListener("change",()=>{state.audio={...state.audio,pct:Number($("audioIn").value)};render();save()});
 
