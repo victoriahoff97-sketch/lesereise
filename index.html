@@ -158,12 +158,11 @@ const PLAN=[
   R("notmyname","That's Not My Name","EN","neu im Regal, schneller Thriller neben der dicken Fantasy"),
   A("janeeyre","Jane Eyre","Klassiker, Onleihe")]},
  {key:"2027-04",m:"April 2027",items:[
-  R("ember1","An Ember in the Ashes","EN","Wiederlesen"),
-  R("ember2","A Torch Against the Night","EN","Wiederlesen"),
+  R("baer","Der Bär und die Nachtigall","DE","russischer Winterwald, Märchen und leise Romanze, Trilogie abgeschlossen"),
+  R("piranesi","Piranesi","DE","kurz, rätselhaft, ein Haus voller Geheimnisse"),
   A("uprooted","Das dunkle Herz des Waldes","Uprooted, Spotify")]},
  {key:"2027-05",m:"Mai 2027",items:[
-  R("ember3","A Reaper at the Gates","EN","Wiederlesen"),
-  R("ember4","A Sky Beyond the Storm","EN","Abschluss der Reihe, Banger-Kandidat"),
+  R("ember4","A Sky Beyond the Storm","EN","Abschluss der Reihe; statt Wiederlesen vorher Zusammenfassungen von Band 1 bis 3"),
   A("uprooted","Das dunkle Herz des Waldes","läuft weiter")]},
  {key:"2027-06",m:"Juni 2027",items:[
   R("tyll","Tyll","DE",""),
@@ -241,7 +240,7 @@ function horizon(p){const now=monthIdx(monthKeyNow()),s=monthIdx(p.key),e=s+(p.s
   if(d===1)return "nächster Monat";if(d<12)return "in "+d+" Monaten";
   const y=Math.round(d/6)/2;return "in "+(y===1?"einem Jahr":"etwa "+fmt(y)+" Jahren")}
 // geschätzte Seitenzahlen, nur für die Verteilung der Tage im Monat (sonst 350)
-const PAGES={ttc:480,serpent:440,ashes:640,fullmoon:240,"1984":330,strangebuildings:240,thronfolgerin:870,schachnovelle:110,drachenreiterin:450,godswillsing:400,notmyname:300,ember1:450,ember2:460,ember3:460,ember4:520,tyll:470,arcanearts:400,poppywar:550,kokoro:280,zeuginnen:540,belladonna:400,hellbent:500,stoneblind:400,verwandlung:90,alexstern3:450,lolita:520,katabasis:560,hooked:380,einsamkeit:370,naoko:480,poppy2:640,verbrechen:740,mexicangothic:300,strangehouses:240,poppy3:620,spinningsilver:460,jadecity:600,powerless:520,pachinko:560,sunbecame:420,familiar:390,redrising:400,willofmany:630,starsofchaos:450,bigbird:400,alchemised:1000,frei2028:350};
+const PAGES={baer:420,piranesi:270,ttc:480,serpent:440,ashes:640,fullmoon:240,"1984":330,strangebuildings:240,thronfolgerin:870,schachnovelle:110,drachenreiterin:450,godswillsing:400,notmyname:300,ember1:450,ember2:460,ember3:460,ember4:520,tyll:470,arcanearts:400,poppywar:550,kokoro:280,zeuginnen:540,belladonna:400,hellbent:500,stoneblind:400,verwandlung:90,alexstern3:450,lolita:520,katabasis:560,hooked:380,einsamkeit:370,naoko:480,poppy2:640,verbrechen:740,mexicangothic:300,strangehouses:240,poppy3:620,spinningsilver:460,jadecity:600,powerless:520,pachinko:560,sunbecame:420,familiar:390,redrising:400,willofmany:630,starsofchaos:450,bigbird:400,alchemised:1000,frei2028:350};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const toDate=s=>new Date(s+"T12:00:00");
 const addDays=(s,n)=>{const d=toDate(s);d.setDate(d.getDate()+n);return ymd(d)};
