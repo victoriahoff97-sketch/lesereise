@@ -140,18 +140,18 @@ const PLAN=[
   A("acotar1","Das Reich der sieben Höfe 1","Wiederhören, fertig etwa Anfang Dezember")]},
  {key:"2026-12",start:"2026-12-04",m:"Dezember 2026",items:[
   R("serpent","The Serpent and the Wings of Night","DE","Onleihe, gemischte Gefühle, wird trotzdem fertig gelesen"),
-  R("fullmoon","The Full Moon Coffee Shop","EN","aus dem Regal, warm und leise, zum Durchatmen"),
+  R("ashes","The Ashes and the Star-Cursed King","DE","Onleihe, ausgeliehen, Abschluss der Dilogie"),
   A("silo2","Silo 2: Level","Spotify, gleich nach ACOTAR")]},
  {key:"2027-01",m:"Januar 2027",items:[
   R("ttc","Two Twisted Crowns","DE","sobald du es günstig hast, z. B. Weihnachtswunsch oder gebraucht"),
-  R("ashes","The Ashes and the Star-Cursed King","DE","nur wenn dich das Ende von Serpent abholt, Onleihe"),
+  R("fullmoon","The Full Moon Coffee Shop","EN","aus dem Regal, warm und leise, zum Durchatmen"),
   R("1984","1984","EN","Klassiker, aus deinem Regal"),
-  A("silo2","Silo 2: Level","läuft weiter")]},
+  A("silo3","Silo 3: Exit","Spotify, Abschluss der Reihe")]},
  {key:"2027-02",m:"Februar 2027",items:[
   R("thronfolgerin","Die Thronfolgerin","DE","vorher den Orangenbaum auffrischen"),
   R("strangebuildings","Strange Buildings","EN","aus dem Regal, wieder Uketsu zum Mitraten"),
   R("schachnovelle","Schachnovelle","DE","Klassiker, kurz, nebenher"),
-  A("silo3","Silo 3: Exit","Spotify")]},
+  A("silo3","Silo 3: Exit","läuft weiter")]},
  {key:"2027-03",m:"März 2027",items:[
   R("drachenreiterin","Die Drachenreiterin","DE",""),
   R("godswillsing","The Gods Will Sing Our Song","EN",""),
@@ -267,6 +267,7 @@ function render(){
   $("heroLine").textContent=doneCount+" von "+READ_IDS.length+" geplanten Büchern geschafft."+(doneCount?" Weiter so!":"");
 
   if(state.read.id==="ttc"&&!state.read.page&&!state.done.serpent)startRead("serpent",195);
+  if(state.read.id==="fullmoon"&&!state.read.page&&!state.done.ashes)startRead("ashes",0);
   if(state.done[state.read.id]){const nx=nextRead();if(nx){const [i,p]=nx;state.read={id:i.id,page:0,total:PAGES[i.id]||350,target:SCHED[i.id+"@"+p.key][1]};save()}}
   if(state.done[state.audio.id]){let nx=null;for(const p of PLAN){for(const i of p.items)if(i.kind==="audio"&&!state.done[i.id]){nx=i;break}if(nx)break}if(nx){state.audio={id:nx.id,pct:0};save()}}
   const r=state.read, rb=TITLES[r.id];
