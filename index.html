@@ -268,6 +268,7 @@ function render(){
 
   if(state.read.id==="ttc"&&!state.read.page&&!state.done.serpent)startRead("serpent",195);
   if(state.done[state.read.id]){const nx=nextRead();if(nx){const [i,p]=nx;state.read={id:i.id,page:0,total:PAGES[i.id]||350,target:SCHED[i.id+"@"+p.key][1]};save()}}
+  if(state.done[state.audio.id]){let nx=null;for(const p of PLAN){for(const i of p.items)if(i.kind==="audio"&&!state.done[i.id]){nx=i;break}if(nx)break}if(nx){state.audio={id:nx.id,pct:0};save()}}
   const r=state.read, rb=TITLES[r.id];
   $("nowRead").textContent=rb?rb.t:r.id;
   const pct=r.total?Math.min(100,Math.round(r.page/r.total*100)):0;
