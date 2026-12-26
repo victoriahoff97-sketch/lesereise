@@ -138,14 +138,13 @@ const PLAN=[
   R("strange","Strange Pictures","EN","kurz und unheimlich"),
   R("odw","One Dark Window","DE","auf Deutsch, das Englisch war zu zäh"),
   A("acotar1","Das Reich der sieben Höfe 1","Wiederhören, fertig etwa Anfang Dezember")]},
- {key:"2026-12",start:"2026-12-04",m:"Dezember 2026",items:[
+ {key:"2026-12",start:"2026-12-04",end:"2027-01-10",m:"Dezember 2026",items:[
   R("serpent","The Serpent and the Wings of Night","DE","Onleihe, gemischte Gefühle, wird trotzdem fertig gelesen"),
-  R("ashes","The Ashes and the Star-Cursed King","DE","Onleihe, ausgeliehen, Abschluss der Dilogie"),
+  R("ashes","The Ashes and the Star-Cursed King","DE","Onleihe, ohne Eile, bei etwa Seite 320 neu entscheiden"),
   A("silo2","Silo 2: Level","Spotify, gleich nach ACOTAR")]},
- {key:"2027-01",m:"Januar 2027",items:[
+ {key:"2027-01",start:"2027-01-11",m:"Januar 2027",items:[
   R("ttc","Two Twisted Crowns","DE","sobald du es günstig hast, z. B. Weihnachtswunsch oder gebraucht"),
   R("fullmoon","The Full Moon Coffee Shop","EN","aus dem Regal, warm und leise, zum Durchatmen"),
-  R("1984","1984","EN","Klassiker, aus deinem Regal"),
   A("silo3","Silo 3: Exit","Spotify, Abschluss der Reihe")]},
  {key:"2027-02",m:"Februar 2027",items:[
   R("thronfolgerin","Die Thronfolgerin","DE","vorher den Orangenbaum auffrischen"),
@@ -163,6 +162,7 @@ const PLAN=[
   A("uprooted","Das dunkle Herz des Waldes","Uprooted, Spotify")]},
  {key:"2027-05",m:"Mai 2027",items:[
   R("ember4","A Sky Beyond the Storm","EN","Abschluss der Reihe; statt Wiederlesen vorher Zusammenfassungen von Band 1 bis 3"),
+  R("1984","1984","EN","Klassiker, aus deinem Regal"),
   A("uprooted","Das dunkle Herz des Waldes","läuft weiter")]},
  {key:"2027-06",m:"Juni 2027",items:[
   R("tyll","Tyll","DE",""),
@@ -247,11 +247,11 @@ const addDays=(s,n)=>{const d=toDate(s);d.setDate(d.getDate()+n);return ymd(d)};
 const dayDiff=(a,b)=>Math.round((toDate(b)-toDate(a))/86400000);
 const SCHED={};
 PLAN.forEach((p,pi)=>{const s=monthIdx(p.key),e=s+(p.span||1)-1;
-  p.from=p.start||ymd(new Date(Math.floor(s/12),s%12,1));p.to=ymd(new Date(Math.floor(e/12),e%12+1,0));
+  p.from=p.start||ymd(new Date(Math.floor(s/12),s%12,1));p.calFrom=ymd(new Date(Math.floor(s/12),s%12,1));p.calTo=ymd(new Date(Math.floor(e/12),e%12+1,0));p.to=p.end||p.calTo;
   const reads=p.items.filter(i=>i.kind==="read");const total=dayDiff(p.from,p.to)+1;const w=reads.reduce((a,i)=>a+(PAGES[i.id]||350),0);
   let cur=p.from,acc=0;reads.forEach((i,k)=>{acc+=PAGES[i.id]||350;const end=k===reads.length-1?p.to:addDays(p.from,Math.max(dayDiff(p.from,cur),Math.round(acc/w*total)-1));SCHED[i.id+"@"+p.key]=[cur,end];cur=addDays(end,1)});
   p.items.filter(i=>i.kind==="audio").forEach(i=>{let a=pi,b=pi;while(a>0&&PLAN[a-1].items.some(x=>x.id===i.id))a--;while(b<PLAN.length-1&&PLAN[b+1].items.some(x=>x.id===i.id))b++;SCHED[i.id+"@"+p.key]=[a];SCHED[i.id+"@"+p.key].push(b)})});
-PLAN.forEach(p=>p.items.filter(i=>i.kind==="audio").forEach(i=>{const k=i.id+"@"+p.key,[a,b]=SCHED[k];SCHED[k]=[PLAN[a].from,PLAN[b].to]}));
+PLAN.forEach(p=>p.items.filter(i=>i.kind==="audio").forEach(i=>{const k=i.id+"@"+p.key,[a,b]=SCHED[k];SCHED[k]=[PLAN[a].calFrom,PLAN[b].calTo]}));
 function dayLabel(r){const [a,b]=r.map(toDate);const da=a.getDate()+".",db=b.getDate()+". "+MON[b.getMonth()]+(b.getFullYear()!==a.getFullYear()?" "+b.getFullYear():"");
   return (a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?da:da+" "+MON[a.getMonth()]+" ")+"–"+(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?"":" ")+db}
 function schedOf(id){for(const p of PLAN)if(p.items.some(i=>i.id===id&&i.kind==="read"))return SCHED[id+"@"+p.key];return null}
@@ -268,6 +268,7 @@ function render(){
 
   if(state.read.id==="ttc"&&!state.read.page&&!state.done.serpent)startRead("serpent",195);
   if(state.read.id==="fullmoon"&&!state.read.page&&!state.done.ashes)startRead("ashes",0);
+  if(state.read.id==="ashes"&&state.read.target==="2026-12-31")state.read.target="2027-01-10";
   if(state.done[state.read.id]){const nx=nextRead();if(nx){const [i,p]=nx;state.read={id:i.id,page:0,total:PAGES[i.id]||350,target:SCHED[i.id+"@"+p.key][1]};save()}}
   if(state.done[state.audio.id]){let nx=null;for(const p of PLAN){for(const i of p.items)if(i.kind==="audio"&&!state.done[i.id]){nx=i;break}if(nx)break}if(nx){state.audio={id:nx.id,pct:0};save()}}
   const r=state.read, rb=TITLES[r.id];
