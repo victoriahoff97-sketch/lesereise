@@ -222,8 +222,8 @@ const PLAN=[
 const TITLES={};PLAN.forEach(p=>p.items.forEach(i=>TITLES[i.id]=i));
 const READ_IDS=[...new Set(PLAN.flatMap(p=>p.items.filter(i=>i.kind==="read"&&!i.id.startsWith("frei")).map(i=>i.id)))];
 
-// Stand vom 29.11.2026 aus der Claude-Seite übernommen; danach lebt der Stand nur in diesem Browser
-const SEED={done:{acotar1:{at:"2026-11-26",stars:5},animalfarm:{at:"2026-11-11",stars:4.25},shadow:{at:"2026-11-19",stars:3},strange:{at:"2026-11-21",stars:4.5}},read:{id:"odw",page:0,total:400,target:"2026-12-10"},audio:{id:"silo2",pct:0}};
+// Startstand vom 27.12.2026, gilt nur ohne gespeicherten Stand (neues Gerät, Vorschau)
+const SEED={"done":{"animalfarm":{"at":"2026-11-11","stars":4.25},"shadow":{"at":"2026-11-19","stars":3},"strange":{"at":"2026-11-21","stars":4.5},"acotar1":{"at":"2026-11-26","stars":5},"odw":{"at":"2026-12-03","stars":4.25},"serpent":{"at":"2026-12-17","stars":3.75},"silo2":{"at":"2026-12-17","stars":3.5}},"read":{"id":"ashes","page":150,"total":640,"target":"2027-01-10"},"audio":{"id":"silo3","pct":0}};
 const KEY="lesereise-stand";
 let state=JSON.parse(JSON.stringify(SEED));
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);state={done:{...(d.done||{})},read:{...SEED.read,...(d.read||{})},audio:{...SEED.audio,...(d.audio||{})}};return true}}catch(e){}return false}
