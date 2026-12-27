@@ -146,13 +146,13 @@ const PLAN=[
   R("ttc","Two Twisted Crowns","DE","sobald du es günstig hast, z. B. Weihnachtswunsch oder gebraucht"),
   R("fullmoon","The Full Moon Coffee Shop","EN","aus dem Regal, warm und leise, zum Durchatmen"),
   A("silo3","Silo 3: Exit","Spotify, Abschluss der Reihe")]},
- {key:"2027-02",m:"Februar 2027",items:[
+ {key:"2027-02",end:"2027-03-03",m:"Februar 2027",items:[
   R("thronfolgerin","Die Thronfolgerin","DE","vorher den Orangenbaum auffrischen"),
-  R("strangebuildings","Strange Buildings","EN","aus dem Regal, wieder Uketsu zum Mitraten"),
-  R("schachnovelle","Schachnovelle","DE","Klassiker, kurz, nebenher"),
+  R("drachenreiterin","Die Drachenreiterin","DE","direkt nach der Thronfolgerin"),
   A("silo3","Silo 3: Exit","läuft weiter")]},
- {key:"2027-03",m:"März 2027",items:[
-  R("drachenreiterin","Die Drachenreiterin","DE",""),
+ {key:"2027-03",start:"2027-03-04",m:"März 2027",items:[
+  R("strangebuildings","Strange Buildings","EN","aus dem Regal, wieder Uketsu zum Mitraten"),
+  R("schachnovelle","Schachnovelle","DE","Klassiker, kurz"),
   R("godswillsing","The Gods Will Sing Our Song","EN",""),
   R("notmyname","That's Not My Name","EN","neu im Regal, schneller Thriller neben der dicken Fantasy"),
   A("janeeyre","Jane Eyre","Klassiker, Onleihe")]},
@@ -241,7 +241,7 @@ function horizon(p){const now=monthIdx(monthKeyNow()),s=monthIdx(p.key),e=s+(p.s
   if(d===1)return "nächster Monat";if(d<12)return "in "+d+" Monaten";
   const y=Math.round(d/6)/2;return "in "+(y===1?"einem Jahr":"etwa "+fmt(y)+" Jahren")}
 // geschätzte Seitenzahlen, nur für die Verteilung der Tage im Monat (sonst 350)
-const PAGES={helltopay:368,baer:420,piranesi:270,ttc:480,serpent:440,ashes:640,fullmoon:240,"1984":330,strangebuildings:240,thronfolgerin:870,schachnovelle:110,drachenreiterin:450,godswillsing:400,notmyname:300,ember1:450,ember2:460,ember3:460,ember4:520,tyll:470,arcanearts:400,poppywar:550,kokoro:280,zeuginnen:540,belladonna:400,hellbent:500,stoneblind:400,verwandlung:90,alexstern3:450,lolita:520,katabasis:560,hooked:380,einsamkeit:370,naoko:480,poppy2:640,verbrechen:740,mexicangothic:300,strangehouses:240,poppy3:620,spinningsilver:460,jadecity:600,powerless:520,pachinko:560,sunbecame:420,familiar:390,redrising:400,willofmany:630,starsofchaos:450,bigbird:400,alchemised:1000,frei2028:350};
+const PAGES={helltopay:368,baer:420,piranesi:270,ttc:480,serpent:440,ashes:640,fullmoon:240,"1984":330,strangebuildings:240,thronfolgerin:580,schachnovelle:110,drachenreiterin:580,godswillsing:400,notmyname:300,ember1:450,ember2:460,ember3:460,ember4:520,tyll:470,arcanearts:400,poppywar:550,kokoro:280,zeuginnen:540,belladonna:400,hellbent:500,stoneblind:400,verwandlung:90,alexstern3:450,lolita:520,katabasis:560,hooked:380,einsamkeit:370,naoko:480,poppy2:640,verbrechen:740,mexicangothic:300,strangehouses:240,poppy3:620,spinningsilver:460,jadecity:600,powerless:520,pachinko:560,sunbecame:420,familiar:390,redrising:400,willofmany:630,starsofchaos:450,bigbird:400,alchemised:1000,frei2028:350};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const toDate=s=>new Date(s+"T12:00:00");
 const addDays=(s,n)=>{const d=toDate(s);d.setDate(d.getDate()+n);return ymd(d)};
